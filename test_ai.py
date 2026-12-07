@@ -75,7 +75,7 @@ if uploaded_file is not None:
                     if file_type == "pdf":
                         chat_completion = groq_client.chat.completions.create(
                             messages=[{"role": "user", "content": f"{instruction}\n\n{pdf_text[:15000]}"}],
-                            model="llama-3.3-8b-instant",
+                            model="llama-3.1-8b-instant",
                         )
                         st.markdown(chat_completion.choices[0].message.content)
                     else:
