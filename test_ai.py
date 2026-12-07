@@ -33,7 +33,7 @@ if uploaded_file is not None:
         reader = PdfReader(uploaded_file)
         for page in reader.pages:
             pdf_text += page.extract_text() or ""
-        content_input.append(pdf_text[:15000])
+        content_input.append(pdf_text[:6000])
         st.success("✅ PDF loaded! Choose a study tool below:")
     else:
         image = Image.open(uploaded_file)
