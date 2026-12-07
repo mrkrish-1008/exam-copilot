@@ -63,3 +63,12 @@ if uploaded_file is not None:
                 contents=[instruction] + content_input
             )
             st.markdown(response.text)
+        except Exception:
+            try:
+                response = client.modles.generate_content(
+                    model="gemini-2.5-flash",
+                    contents=[instruction] + content_input
+                )
+                st.markdown(response.text)
+            except Exception:
+                st.warning("AI servers are super busyright now! Please wait 15 secomds and click the button again.")
