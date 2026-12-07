@@ -55,21 +55,17 @@ if uploaded_file is not None:
     if b4.button("🎤 Viva / Oral Prep"):
         instruction = f"Act as a strict external viva/oral examiner for {level}. Ask 5 tricky conceptual questions based on this material and give the ideal short answer below each in {language}."
 
-    # 6. Generate & Display Response (With Automatic Backup Model)
+    # 6. Generate & Display Response
     if instruction:
-        with st.spinner(f"Preparing your {language} study guide..."):
-            try:
-                response = client.models.generate_content(
-                    model="gemini-3.8-flash",
-                    contents=[instruction] + content_input
-                )
-                st.markdown(response.text)
-            except Exception:
+        if file_type == "pdf" and len(pdf_text.strip()) < 20:
+            st.error("⚠️ This PDF is a scanned image with no selectable text! Please upload a digital PDF or a photo/screenshot (JPG/PNG) of a page instead.")
+        else:
+            with st.spinner(f"Preparing your {language} study guide..."):
                 try:
                     response = client.models.generate_content(
                         model="gemini-2.5-flash",
                         contents=[instruction] + content_input
                     )
                     st.markdown(response.text)
-                except Exception:
-                    st.warning("⚠️ AI servers are busy right now! Please wait 15 seconds and click the button again.")
+                except Exception as e:
+                    st.error(f"Exact Error: {e}")
