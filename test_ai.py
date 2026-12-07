@@ -55,20 +55,21 @@ if uploaded_file is not None:
     if b4.button("🎤 Viva / Oral Prep"):
         instruction = f"Act as a strict external viva/oral examiner for {level}. Ask 5 tricky conceptual questions based on this material and give the ideal short answer below each in {language}."
 
-    # 6. Generate & Display Response
+    # 6. Generate & Display Response (With Automatic Backup Model)
     if instruction:
         with st.spinner(f"Preparing your {language} study guide..."):
-            response = client.models.generate_content(
-                model="gemini-3.8-flash",
-                contents=[instruction] + content_input
-            )
-            st.markdown(response.text)
-        except Exception:
             try:
-                response = client.modles.generate_content(
-                    model="gemini-2.5-flash",
+                response = client.models.generate_content(
+                    model="gemini-3.8-flash",
                     contents=[instruction] + content_input
                 )
                 st.markdown(response.text)
             except Exception:
-                st.warning("AI servers are super busyright now! Please wait 15 secomds and click the button again.")
+                try:
+                    response = client.models.generate_content(
+                        model="gemini-2.5-flash",
+                        contents=[instruction] + content_input
+                    )
+                    st.markdown(response.text)
+                except Exception:
+                    st.warning("⚠️ AI servers are busy right now! Please wait 15 seconds and click the button again.")
