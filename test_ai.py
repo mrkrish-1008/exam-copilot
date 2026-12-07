@@ -63,7 +63,7 @@ if uploaded_file is not None:
             with st.spinner(f"Preparing your {language} study guide..."):
                 try:
                     response = client.models.generate_content(
-                        model="gemini-2.5-flash",
+                        model="gemini-3.8-flash",
                         contents=[instruction] + content_input
                     )
                     st.markdown(response.text)
